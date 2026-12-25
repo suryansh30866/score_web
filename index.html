@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="description" content="Live scoreboard for Robowars and Robosoccer.">
+  <title>Robo Arena — Live Scoreboard</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="public-page">
+  <main class="scoreboard-viewport">
+    <section class="scoreboard-shell" aria-label="Current match scoreboard">
+      <div class="scoreboard-topline">
+        <div class="event-title-wrap">
+          <h1 id="event-title">ROBO ARENA / 2026</h1>
+          <div class="match-context">
+            <span id="round-label">ROUND 01</span>
+            <span class="context-dot" aria-hidden="true"></span>
+            <span id="match-status">READY</span>
+          </div>
+        </div>
+        <div class="match-badges">
+          <span class="connection-badge" id="connection-badge"><span class="connection-dot"></span><span id="connection-label">LOCAL</span></span>
+        </div>
+      </div>
+
+      <div class="scoreboard-main">
+        <article class="team-card team-red">
+          <div class="team-card-top"><span class="team-accent"></span><span>RED</span></div>
+          <h2 id="red-name">TEAM TITAN</h2>
+          <div class="score-number" id="red-score">00</div>
+        </article>
+
+        <div class="center-clock">
+          <div class="clock-digits" id="match-clock">03:00</div>
+          <span class="clock-state" id="clock-state">STANDING BY</span>
+          <div class="vs-mark"><span></span>VS<span></span></div>
+        </div>
+
+        <article class="team-card team-blue">
+          <div class="team-card-top"><span class="team-accent"></span><span>BLUE</span></div>
+          <h2 id="blue-name">NOVA CIRCUIT</h2>
+          <div class="score-number" id="blue-score">00</div>
+        </article>
+      </div>
+
+      <div class="scoreboard-bottom">
+        <span id="updated-label"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./firebase-client.js"></script>
+  <script src="./scoreboard.js"></script>
+</body>
+</html>

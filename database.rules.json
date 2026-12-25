@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "live": {
+      "current": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email == 'batman@score-d1994.firebaseapp.com'"
+      }
+    }
+  }
+}

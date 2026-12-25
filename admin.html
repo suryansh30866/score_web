@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <title>Admin — Robo Arena</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Robo Arena home">
+      <span class="brand-mark">R<span>/</span></span>
+      <span class="brand-name">ROBO<span>ARENA</span></span>
+    </a>
+    <div class="header-right">
+      <a class="admin-link back-link" href="./index.html"><span>VIEW SITE</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <section class="auth-card" id="login-panel">
+      <div class="card-heading">
+        <div><span class="section-label">SCOREKEEPER</span><h2>Admin sign in</h2></div>
+        <span class="lock-mark" aria-hidden="true">◈</span>
+      </div>
+      <form id="login-form" class="login-form">
+        <label for="admin-id">ADMIN ID</label>
+        <input id="admin-id" name="admin-id" type="text" placeholder="batman" autocomplete="username" required>
+        <label for="admin-password">PASSWORD</label>
+        <input id="admin-password" name="admin-password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="primary-button full-button" type="submit" id="login-button">SIGN IN <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="form-message" id="login-message" aria-live="polite">Sign in with the scorekeeper ID.</p>
+      <div class="setup-note" id="setup-note"><span class="note-icon">i</span><span>Create the <strong>batman</strong> account in Firebase Authentication and publish the included database rules before using live controls. See <a href="./README.md">setup steps</a>.</span></div>
+    </section>
+
+    <section class="control-panel" id="control-panel" hidden>
+      <div class="control-header">
+        <div><span class="section-label">LIVE CONTROL</span><h2>Match desk</h2></div>
+        <button class="text-button" id="sign-out-button" type="button">SIGN OUT <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="control-mode" id="admin-mode"><span class="connection-dot"></span><span>FIREBASE CONNECTED</span></div>
+
+      <div class="settings-grid">
+        <label class="field-label">DISCIPLINE
+          <select id="sport-select"><option value="ROBOWARS">ROBOWARS</option><option value="ROBOSOCCER">ROBOSOCCER</option></select>
+        </label>
+        <label class="field-label">ROUND / PERIOD
+          <input id="round-input" type="text" maxlength="30" value="ROUND 01">
+        </label>
+        <label class="field-label wide-field">EVENT TITLE
+          <input id="event-input" type="text" maxlength="50" value="ROBO ARENA / 2026">
+        </label>
+      </div>
+
+      <div class="team-editor-grid">
+        <section class="team-editor red-editor">
+          <div class="editor-corner"><span class="team-accent"></span> RED CORNER</div>
+          <label class="field-label">TEAM NAME<input id="red-team-input" type="text" maxlength="24" value="TEAM TITAN"></label>
+          <div class="score-control"><button type="button" class="score-step" data-team="red" data-delta="-1" aria-label="Decrease red score">−</button><span id="admin-red-score">0</span><button type="button" class="score-step" data-team="red" data-delta="1" aria-label="Increase red score">+</button></div>
+          <span class="score-control-caption">SCORE</span>
+        </section>
+        <section class="team-editor blue-editor">
+          <div class="editor-corner"><span class="team-accent"></span> BLUE CORNER</div>
+          <label class="field-label">TEAM NAME<input id="blue-team-input" type="text" maxlength="24" value="NOVA CIRCUIT"></label>
+          <div class="score-control"><button type="button" class="score-step" data-team="blue" data-delta="-1" aria-label="Decrease blue score">−</button><span id="admin-blue-score">0</span><button type="button" class="score-step" data-team="blue" data-delta="1" aria-label="Increase blue score">+</button></div>
+          <span class="score-control-caption">SCORE</span>
+        </section>
+      </div>
+
+      <div class="timer-control-card">
+        <div class="timer-control-copy"><span class="section-label">MATCH CLOCK</span><strong id="admin-clock">03:00</strong><span id="admin-clock-state">STANDING BY</span></div>
+        <div class="timer-buttons"><button class="primary-button" id="timer-toggle" type="button">START CLOCK</button><button class="secondary-button" id="timer-reset" type="button">RESET</button></div>
+        <label class="field-label duration-field">SET LENGTH (MM:SS)<input id="duration-input" inputmode="numeric" type="text" value="03:00" aria-label="Set match clock length in minutes and seconds"></label>
+      </div>
+
+      <div class="control-actions">
+        <button class="secondary-button" id="save-details" type="button">SAVE MATCH DETAILS</button>
+        <button class="secondary-button" id="undo-change" type="button" disabled>UNDO LAST</button>
+        <button class="danger-button" id="reset-match" type="button">RESET SCORES</button>
+      </div>
+      <p class="form-message control-message" id="control-message" aria-live="polite">Changes sync to the public scoreboard.</p>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-database-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./firebase-client.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
