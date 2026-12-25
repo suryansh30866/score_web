@@ -1,6 +1,7 @@
 # Robo Arena scoreboard
 
-A responsive public scoreboard and phone-friendly admin page for Robowars and Robosoccer. The public page is `index.html`; the admin page is `admin91939.html`.
+A responsive public scoreboard and phone-friendly admin page for Robowars and Robosoccer. The public page is `index.html`; the admin page is confedential
+
 
 ## Preview
 
